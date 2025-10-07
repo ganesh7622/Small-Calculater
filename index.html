@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colorful Add Calculator</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #ff6ec4, #7873f5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      width: 90%;
+      max-width: 350px;
+      color: #fff;
+      transition: all 0.3s ease;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 28px;
+      letter-spacing: 1px;
+    }
+
+    input {
+      width: 80%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      outline: none;
+      border-radius: 10px;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .btn, .del {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      margin: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn {
+      background-color: #00c9ff;
+      color: #fff;
+    }
+
+    .btn:hover {
+      background-color: #92fe9d;
+      color: #000;
+    }
+
+    .del {
+      background-color: #ff6a6a;
+      color: #fff;
+    }
+
+    .del:hover {
+      background-color: #ffb88c;
+      color: #000;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 22px;
+      }
+      .btn, .del {
+        padding: 8px 15px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>✨ Add Numbers ✨</h1>
+    <input id="num1" type="number" placeholder="Enter first number">
+    <input id="num2" type="number" placeholder="Enter second number">
+    <div>
+      <button class="btn">Add</button>
+      <button class="del" onclick="del()">Delete</button>
+    </div>
+    <p id="result">Result : </p>
+  </div>
+
+  <script>
+    var box1 = document.getElementById("num1");
+    var box2 = document.getElementById("num2");
+    var result = document.getElementById("result");
+    var btn = document.querySelector(".btn");
+    var container = document.querySelector(".container");
+
+    // GSAP entry animation
+    gsap.from(".container", {
+      duration: 1,
+      opacity: 0,
+      y: -50,
+      ease: "bounce.out"
+    });
+
+    btn.addEventListener("click", () => {
+      let total = Number(box1.value) + Number(box2.value);
+      result.textContent = "Result : " + total;
+
+      // Animate the result text
+      gsap.fromTo(
+        result,
+        { scale: 0.5, color: "#fff" },
+        { scale: 1.2, color: "#92fe9d", duration: 0.6, ease: "elastic.out(1,0.5)" }
+      );
+    });
+
+    function del() {
+      result.textContent = "Result : ";
+      gsap.to(result, { scale: 0.8, color: "#ff6a6a", duration: 0.3 });
+    }
+  </script>
+
+</body>
+</html>
